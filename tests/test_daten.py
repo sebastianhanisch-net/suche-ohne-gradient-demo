@@ -31,7 +31,10 @@ def test_einzelwerte_passen_zu_den_kennzahlen():
             continue
         for b in E.aufgabe(teil)[4]:
             werte = np.array([np.inf if x is None else x for x in D.zeile(teil, b)["werte"]])
-            assert E.kz(werte) == pytest.approx(D.zeile(teil, b)["mess"], rel=1e-12), (teil, b)
+            neu, alt = E.kz(werte), D.zeile(teil, b)["mess"]
+            for a in ("median", "q90", "instabil"):   # None steht für unendlich; approx vergleicht kein None
+                assert (neu[a] is None) == (alt[a] is None), (teil, b, a, neu[a], alt[a])
+                assert alt[a] is None or neu[a] == pytest.approx(alt[a], rel=1e-12), (teil, b, a)
 
 
 def test_gewaehlte_einstellung_liegt_im_gitter():
