@@ -102,7 +102,7 @@ Stellgrößen und damit $2k^2$ **Gewichte** (2, 8, 32, 128). Die Verfahren wisse
 **Instabil** heißt: Die Wagen laufen weg.
 4. **Zufallssuche (Probieren):** Ändere die Gewichte in $N$ zufällige Richtungen, fahre je eine **Episode** mit $K+\nu d$ und $K-\nu d$, und gehe in die Richtung der billigeren Fahrten.
 5. **Zum Vergleich:** **Gradient** (REINFORCE, die Regel würfelt und verschiebt sich zu den Aktionen mit niedrigeren Kosten), **Kritiker** (schätzt aus den Daten, wie teuer jede Aktion ist)
-und **Modell, dann rechnen** (schätzt die Bewegungsgleichung und löst sie exakt).
+und **Modell, dann rechnen** (schätzt die Bewegungsgleichung und löst sie exakt). REINFORCE steht hier für ein Verfahren **in Anlehnung an** Williams (1992): Restkosten je Schritt, die Basislinie aus demselben Stapel, normierte, natürliche oder gekappte Schritte. Die Sätze der Arbeit werden nicht in Anspruch genommen.
 6. **q90:** Jedes Verfahren läuft 32 Mal mit anderen Zufallszahlen. q90 ist der Wert, den 90 % der Läufe nicht überschreiten.
         """
     )

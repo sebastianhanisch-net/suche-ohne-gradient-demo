@@ -31,6 +31,8 @@ und wie wächst der Preis, wenn die Regel mehr Gewichte hat?
 | Kritiker | schätzt die Wertmatrix aus den Daten und verbessert die Regel (LSPI, Least-Squares Policy Iteration) | wie oben, dazu die Form „quadratisch“ |
 | Modell, dann rechnen | schätzt A und B mit kleinsten Quadraten und löst die Riccati-Gleichung | dazu die Form „linear“ und die Kostenmatrizen Q und R |
 
+**Zum Namen:** „REINFORCE“ steht hier für ein Verfahren in Anlehnung an Williams (1992, Machine Learning 8, 229–256, Abschnitte 4 bis 6), nicht für dessen Verfahren unverändert: Die Demo verrechnet je Schritt die Restkosten der Episode (in der Arbeit: eine Bewertung am Episodenende, den Fall je Schritt deutet sie nur an) und schätzt die Basislinie aus demselben Stapel (dort darf die Basislinie nicht von den Ausgaben der Politik abhängen). Auch normierte, natürliche oder gekappte Schritte gehen über ihre Form hinaus (dort hängt die Schrittweite höchstens von den Gewichten und der Zeit ab). Die Sätze der Arbeit nimmt die Demo deshalb nicht in Anspruch.
+
 **Abstimmung.** Je Budget wird die Einstellung jedes Verfahrens aus einem Gitter gewählt (16 Läufe, Zufalls-Seed 500): zuerst höchstens 20 % instabile Läufe, dann der kleinste Median, dann das
 kleinste q90. Die Episodenlänge (10, 20 oder 50) wird bei allen vier Verfahren mit abgestimmt. Gemessen wird mit 32 anderen Läufen (Zufalls-Seed 1000), gegengeprüft mit Zufalls-Seed 2000. Die
 Ergebnisse liegen in `sug_daten.json` (`python tools/sug_erzeugen.py`, Prüfen mit `--check`).
